@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    container_name: trading-gate-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-trading_gate}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set a local development password}
+      POSTGRES_DB: ${POSTGRES_DB:-trading_gate}
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"
+    volumes:
+      - trading_gate_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-trading_gate} -d ${POSTGRES_DB:-trading_gate}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  trading_gate_postgres_data:

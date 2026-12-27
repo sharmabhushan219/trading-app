@@ -1,0 +1,2 @@
+instrument,interval,timestamp,open,high,low,close,volume,bid,ask
+NIFTY50,15m,2026-12-18T09:15:00+05:30,26100,26150,26080,26130,125000,,

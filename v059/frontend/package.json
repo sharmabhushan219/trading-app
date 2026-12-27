@@ -1,0 +1,16 @@
+{
+  "name": "trading-gate-dashboard",
+  "private": true,
+  "version": "0.59.1",
+  "description": "React and TypeScript frontend for the offline Trading Gate research console",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node --check ../internal/webapp/web/app.js",
+    "check": "tsc -p tsconfig.json --noEmit && node --check ../internal/webapp/web/app.js && node --test tests/*.test.cjs",
+    "test:ui": "node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "react": "16.0.0",
+    "react-dom": "16.0.1"
+  }
+}

@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS equity_snapshots;
+DROP TABLE IF EXISTS portfolio_ledger;
+DROP TABLE IF EXISTS paper_positions;
+DROP TABLE IF EXISTS paper_fills;
+DROP TABLE IF EXISTS paper_orders;
+DROP TABLE IF EXISTS strategy_decisions;
+DROP TABLE IF EXISTS strategy_runs;
+DROP TABLE IF EXISTS candles;
+DROP TABLE IF EXISTS market_events;
+DROP TABLE IF EXISTS market_sessions;
+DROP TABLE IF EXISTS instruments;

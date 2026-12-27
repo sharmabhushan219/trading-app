@@ -1,0 +1,4 @@
+provider,exchange,segment,instrument,observed_at,current_price,previous_day_high,previous_day_low,position_open
+fixture,NSE,NSE-EQ,RELIANCE,2026-12-18T15:10:05+05:30,106,105,99,false
+fixture,NSE,NSE-EQ,INFY,2026-12-18T15:10:05+05:30,1540,1535,1490,false
+fixture,NSE,NSE-EQ,TCS,2026-12-18T15:10:05+05:30,3500,3450,3300,false
