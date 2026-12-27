@@ -1,0 +1,156 @@
+[
+  {
+    "ObservedAt": "2026-12-18T15:10:05+05:30",
+    "Instrument": "SYNTHETIC_ALPHA",
+    "CurrentPrice": 106,
+    "PreviousDayHigh": 105,
+    "PreviousDayLow": 99,
+    "PositionOpen": false,
+    "ATHHistory": {
+      "Instrument": "SYNTHETIC_ALPHA",
+      "Daily": [
+        {
+          "instrument": "SYNTHETIC_ALPHA",
+          "interval": "1d",
+          "timestamp": "2026-12-14T09:15:00+05:30",
+          "open": 98,
+          "high": 100,
+          "low": 96,
+          "close": 99,
+          "volume": 100
+        },
+        {
+          "instrument": "SYNTHETIC_ALPHA",
+          "interval": "1d",
+          "timestamp": "2026-12-15T09:15:00+05:30",
+          "open": 103,
+          "high": 105,
+          "low": 101,
+          "close": 104,
+          "volume": 100
+        }
+      ],
+      "Weekly": [
+        {
+          "instrument": "SYNTHETIC_ALPHA",
+          "interval": "1w",
+          "timestamp": "2026-11-02T09:15:00+05:30",
+          "open": 101,
+          "high": 103,
+          "low": 99,
+          "close": 102,
+          "volume": 100
+        },
+        {
+          "instrument": "SYNTHETIC_ALPHA",
+          "interval": "1w",
+          "timestamp": "2026-11-09T09:15:00+05:30",
+          "open": 103,
+          "high": 105,
+          "low": 101,
+          "close": 104,
+          "volume": 100
+        }
+      ],
+      "Monthly": [
+        {
+          "instrument": "SYNTHETIC_ALPHA",
+          "interval": "1mo",
+          "timestamp": "2026-10-01T09:15:00+05:30",
+          "open": 100,
+          "high": 102,
+          "low": 98,
+          "close": 101,
+          "volume": 100
+        },
+        {
+          "instrument": "SYNTHETIC_ALPHA",
+          "interval": "1mo",
+          "timestamp": "2026-11-02T09:15:00+05:30",
+          "open": 103,
+          "high": 105,
+          "low": 101,
+          "close": 104,
+          "volume": 100
+        }
+      ]
+    }
+  },
+  {
+    "ObservedAt": "2026-12-18T15:10:05+05:30",
+    "Instrument": "SYNTHETIC_BETA",
+    "CurrentPrice": 98,
+    "PreviousDayHigh": 105,
+    "PreviousDayLow": 99,
+    "PositionOpen": true,
+    "ATHHistory": {
+      "Instrument": "SYNTHETIC_BETA",
+      "Daily": [
+        {
+          "instrument": "SYNTHETIC_BETA",
+          "interval": "1d",
+          "timestamp": "2026-12-14T09:15:00+05:30",
+          "open": 98,
+          "high": 100,
+          "low": 96,
+          "close": 99,
+          "volume": 100
+        },
+        {
+          "instrument": "SYNTHETIC_BETA",
+          "interval": "1d",
+          "timestamp": "2026-12-15T09:15:00+05:30",
+          "open": 103,
+          "high": 105,
+          "low": 101,
+          "close": 104,
+          "volume": 100
+        }
+      ],
+      "Weekly": [
+        {
+          "instrument": "SYNTHETIC_BETA",
+          "interval": "1w",
+          "timestamp": "2026-11-02T09:15:00+05:30",
+          "open": 101,
+          "high": 103,
+          "low": 99,
+          "close": 102,
+          "volume": 100
+        },
+        {
+          "instrument": "SYNTHETIC_BETA",
+          "interval": "1w",
+          "timestamp": "2026-11-09T09:15:00+05:30",
+          "open": 103,
+          "high": 105,
+          "low": 101,
+          "close": 104,
+          "volume": 100
+        }
+      ],
+      "Monthly": [
+        {
+          "instrument": "SYNTHETIC_BETA",
+          "interval": "1mo",
+          "timestamp": "2026-10-01T09:15:00+05:30",
+          "open": 100,
+          "high": 102,
+          "low": 98,
+          "close": 101,
+          "volume": 100
+        },
+        {
+          "instrument": "SYNTHETIC_BETA",
+          "interval": "1mo",
+          "timestamp": "2026-11-02T09:15:00+05:30",
+          "open": 103,
+          "high": 105,
+          "low": 101,
+          "close": 104,
+          "volume": 100
+        }
+      ]
+    }
+  }
+]

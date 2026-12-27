@@ -1,0 +1,9 @@
+output/*
+!output/.gitkeep
+*.local.csv
+.env
+.venv/
+/frontend/node_modules/
+output/paper-runs/
+config/angel-symbol-tokens.json
+*.env

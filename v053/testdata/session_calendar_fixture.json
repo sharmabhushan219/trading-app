@@ -1,0 +1,239 @@
+{
+  "exchange": "NSE-SYNTHETIC-FIXTURE",
+  "timezone": "Asia/Kolkata",
+  "coverage_start": "2026-12-01",
+  "coverage_end": "2026-12-31",
+  "sessions": [
+    {
+      "date": "2026-12-01",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "13:00",
+          "allow_partial_final_bar": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "segments": [
+        {
+          "open": "09:15",
+          "close": "15:30",
+          "allow_partial_final_bar": false
+        }
+      ]
+    }
+  ],
+  "_comment": "Synthetic teaching calendar only. Dates/holiday/special session are not an official exchange calendar.",
+  "weekend_days": [
+    "Saturday",
+    "Sunday"
+  ],
+  "closures": [
+    {
+      "date": "2026-12-25",
+      "reason": "Synthetic demonstration holiday; not an official NSE holiday statement."
+    }
+  ]
+}
