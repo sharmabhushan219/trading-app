@@ -1,0 +1,80 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.resolve(__dirname, '../..');
+const app = fs.readFileSync(path.join(root, 'internal/webapp/web/app.js'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'internal/webapp/web/index.html'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'internal/webapp/web/styles.css'), 'utf8');
+
+test('dashboard exposes all five documented screens', () => {
+  for (const entry of ["'overview', '◫', 'Overview'", "'simulation', '◷', 'Paper simulation'", "'decision', '⌖', 'Stock decision'", "'screener', '⌕', 'Stock screener'", "'backtest', '↗', 'Stock backtest'"]) {
+    assert.ok(app.includes(entry), `navigation entry missing: ${entry}`);
+  }
+  for (const renderer of ['renderOverview', 'renderSimulation', 'renderDecision', 'renderScreener', 'renderStockBacktest']) {
+    assert.ok(app.includes(`${renderer}()`), `${renderer} renderer missing`);
+  }
+});
+
+test('dashboard has accessible navigation and a keyboard skip link', () => {
+  assert.match(app, /className: "skip-link"/);
+  assert.match(app, /aria-label": "Main navigation"/);
+  assert.match(app, /"aria-current": tab === id \? 'page'/);
+  assert.match(app, /id: "main-content", tabIndex: -1/);
+  assert.match(html, /name="viewport"/);
+});
+
+test('mobile layout keeps the navigation visible and horizontally scrollable', () => {
+  assert.match(css, /\.sidebar \.nav-menu\{display:flex;flex-direction:row/);
+  assert.match(css, /overflow-x:auto/);
+  assert.match(css, /\.sidebar \.nav-item\{display:flex/);
+});
+
+test('all dashboard API requests use one defensive JSON response reader', () => {
+  assert.match(app, /async function readAPIResponse\(response, operation\)/);
+  assert.match(app, /const body = await response\.text\(\)/);
+  assert.match(app, /server returned an unreadable response/);
+  assert.match(app, /server returned an empty response/);
+  assert.equal((app.match(/await readAPIResponse\(response,/g) || []).length, 4,
+    'four dashboard action handlers should await readAPIResponse; config uses the same reader in its promise chain');
+  assert.doesNotMatch(app, /response\.json\(\)/, 'direct response.json() bypasses defensive error handling');
+});
+
+test('screen actions provide completion feedback and do not retain stale results', () => {
+  for (const resultState of ['simulationReport: null', 'decisionResult: null', 'screenerResult: null', 'backtestReport: null']) {
+    assert.ok(app.includes(resultState), `missing stale-result reset: ${resultState}`);
+  }
+  assert.match(app, /className: "success-banner", role: "status"/);
+  assert.match(app, /className: "error-banner", role: "alert"/);
+});
+
+test('dashboard clearly declares local offline mode and current UI version', () => {
+  assert.match(app, /LOCAL DEVELOPMENT \/ V0\.55/);
+  assert.match(app, /No live data or broker connectivity/);
+  assert.match(app, /No broker connection/);
+});
+
+
+test('defensive API response reader handles JSON success, server errors, invalid bodies and empty bodies', async () => {
+  const helperSource = app.match(/async function readAPIResponse\([\s\S]*?\n}/);
+  assert.ok(helperSource, 'readAPIResponse helper not found');
+  const readAPIResponse = vm.runInNewContext(`${helperSource[0]}\nreadAPIResponse`, {});
+
+  const ok = await readAPIResponse({ ok: true, status: 200, text: async () => '{"ready":true}' }, 'Load failed');
+  assert.equal(ok.ready, true);
+
+  await assert.rejects(
+    readAPIResponse({ ok: false, status: 422, text: async () => '{"error":"dataset rejected"}' }, 'Run failed'),
+    /dataset rejected/
+  );
+  await assert.rejects(
+    readAPIResponse({ ok: false, status: 502, text: async () => '<html>gateway error</html>' }, 'Run failed'),
+    /unreadable response \(HTTP 502\)/
+  );
+  await assert.rejects(
+    readAPIResponse({ ok: true, status: 200, text: async () => '' }, 'Run failed'),
+    /empty response/
+  );
+});
