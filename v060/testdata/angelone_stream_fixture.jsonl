@@ -1,0 +1,6 @@
+{"type":"QUOTE","token":"2885","exchange_time":"2026-12-28T09:15:00+05:30","last_price":2900.00,"bid":2899.75,"ask":2900.25}
+{"type":"HEARTBEAT"}
+{"type":"QUOTE","token":"2885","exchange_time":"2026-12-28T09:15:01+05:30","last_price":2900.25,"bid":2900.00,"ask":2900.50}
+{"type":"DISCONNECT"}
+{"type":"RECONNECT"}
+{"type":"QUOTE","token":"2885","exchange_time":"2026-12-28T09:15:02+05:30","last_price":2900.50,"bid":2900.25,"ask":2900.75}

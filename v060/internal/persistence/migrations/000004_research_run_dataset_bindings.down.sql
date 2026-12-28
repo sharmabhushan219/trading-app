@@ -1,0 +1,3 @@
+DROP TRIGGER trg_research_run_dataset_binding_immutable ON research_run_dataset_bindings;
+DROP FUNCTION reject_research_run_dataset_binding_mutation();
+DROP TABLE research_run_dataset_bindings;

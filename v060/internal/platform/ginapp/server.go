@@ -39,6 +39,8 @@ func New(projectRoot string, db *gorm.DB) (*Server, http.Handler, error) {
 	router.GET("/api/historical-datasets/:id", s.getHistoricalDataset)
 	router.GET("/api/historical-datasets/:id/import-runs", s.listHistoricalDatasetImportRuns)
 	router.GET("/api/research/datasets/:id/readiness", s.assessResearchDataset)
+	router.GET("/api/research/dataset-bindings", s.listResearchRunDatasetBindings)
+	router.GET("/api/research/dataset-binding-trace", s.traceResearchDatasetBinding)
 	router.GET("/api/market-data/candles", s.marketDataCandles)
 	router.POST("/api/market-data/candles/build", s.buildMarketDataCandles)
 	// Existing routes remain available during the staged migration. New API

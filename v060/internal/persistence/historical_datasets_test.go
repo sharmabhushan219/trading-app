@@ -91,3 +91,61 @@ func TestHistoricalImportCompletionRequiresPublishedCoverage(t *testing.T) {
 		}
 	}
 }
+
+func TestResearchRunDatasetBindingUsesExplicitTableAndNormalizesInput(t *testing.T) {
+	if got := (ResearchRunDatasetBinding{}).TableName(); got != "research_run_dataset_bindings" {
+		t.Fatalf("binding table = %q", got)
+	}
+	sha := strings.Repeat("a", 64)
+	input := ResearchRunDatasetBindingInput{
+		ResearchRunID:  "sha256:" + strings.Repeat("b", 64),
+		ArtifactSHA256: sha, ResultSHA256: sha,
+		ArtifactDatasetID: "sha256:" + sha, ArtifactDatasetSHA256: sha, ManifestSHA256: sha,
+		RegisteredDatasetID: 7, DatasetKey: sha, Provider: " offline-csv ",
+		Instrument: " nifty50 ", Interval: "15M", SourceSHA256: sha,
+		CoverageStart: time.Date(2026, 12, 18, 3, 45, 0, 0, time.UTC),
+		CoverageEnd:   time.Date(2026, 12, 18, 4, 0, 0, 0, time.UTC),
+		StrategyName:  " strategy ", StrategyConfigSHA256: sha,
+		Mode: " OFFLINE_PAPER ", CodeVersion: " 0.62 ",
+	}
+	got, err := normalizeResearchRunDatasetBinding(input)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Provider != "offline-csv" || got.Instrument != "NIFTY50" || got.Interval != "15m" || got.StrategyName != "strategy" {
+		t.Fatalf("binding values were not normalized: %+v", got)
+	}
+}
+
+func TestNormalizeResearchRunDatasetBindingFilter(t *testing.T) {
+	got, err := NormalizeResearchRunDatasetBindingFilter(ResearchRunDatasetBindingFilter{ResearchRunID: " sha256:" + strings.Repeat("a", 64) + " ", RegisteredDatasetID: 7})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.ResearchRunID != "sha256:"+strings.Repeat("a", 64) || got.Limit != 25 || got.RegisteredDatasetID != 7 {
+		t.Fatalf("unexpected normalized filter: %+v", got)
+	}
+	for _, filter := range []ResearchRunDatasetBindingFilter{
+		{Limit: 101}, {Offset: -1}, {Offset: 100001}, {ResearchRunID: "bad\nrun"},
+	} {
+		if _, err := NormalizeResearchRunDatasetBindingFilter(filter); err == nil {
+			t.Errorf("invalid filter was accepted: %+v", filter)
+		}
+	}
+}
+
+func TestNormalizeResearchRunDatasetBindingRejectsInvalidIdentity(t *testing.T) {
+	sha := strings.Repeat("a", 64)
+	valid := ResearchRunDatasetBindingInput{
+		ResearchRunID: "sha256:" + strings.Repeat("b", 64), ArtifactSHA256: sha, ResultSHA256: sha,
+		ArtifactDatasetID: "sha256:" + sha, ArtifactDatasetSHA256: sha, ManifestSHA256: sha,
+		RegisteredDatasetID: 1, DatasetKey: sha, Provider: "csv", Instrument: "NIFTY50", Interval: "15m",
+		SourceSHA256: sha, CoverageStart: time.Now().UTC(), CoverageEnd: time.Now().UTC(),
+		StrategyName: "offline-test", StrategyConfigSHA256: sha, Mode: "OFFLINE", CodeVersion: "0.62",
+	}
+	invalid := valid
+	invalid.ArtifactDatasetID = "sha256:" + strings.Repeat("c", 64)
+	if _, err := normalizeResearchRunDatasetBinding(invalid); err == nil {
+		t.Fatal("mismatched artifact dataset ID was accepted")
+	}
+}

@@ -451,3 +451,12 @@ See [README_V0.57.md](README_V0.57.md) for the Data import dashboard workflow, c
 ## v0.58 — Historical Data Quality Certification
 
 See [README_V0.58.md](README_V0.58.md) for the new data-quality certification CLI and dashboard screen, report statuses, limitations, and verification commands.
+
+
+## v0.63 — Research Run Dataset Binding
+
+v0.63 links verified immutable research artifacts to exact registered
+PostgreSQL historical datasets using a manifest-verified source checksum
+bridge. It adds migration 000004, the `tgresearchbinding` CLI, and a read-only
+`/api/research/dataset-bindings` endpoint. Bindings are immutable. See
+`README_V0.63.md` and `docs/RESEARCH_RUN_DATASET_BINDING_V063.md`.

@@ -1,0 +1,10 @@
+{"type":"QUOTE","token":"2885","sequence":100,"exchange_time":"2026-12-28T09:15:01+05:30","last_price":2900.00,"bid":2899.75,"ask":2900.25}
+{"type":"QUOTE","token":"2885","sequence":101,"exchange_time":"2026-12-28T09:15:02+05:30","last_price":2900.25,"bid":2900.00,"ask":2900.50}
+{"type":"QUOTE","token":"2885","sequence":101,"exchange_time":"2026-12-28T09:15:02+05:30","last_price":2900.25,"bid":2900.00,"ask":2900.50}
+{"type":"HEARTBEAT"}
+{"type":"QUOTE","token":"2885","sequence":104,"exchange_time":"2026-12-28T09:15:04+05:30","last_price":2901.00,"bid":2900.75,"ask":2901.25}
+{"type":"QUOTE","token":"2885","sequence":103,"exchange_time":"2026-12-28T09:15:03+05:30","last_price":2900.75,"bid":2900.50,"ask":2901.00}
+{"type":"QUOTE","token":"2885","sequence":105,"exchange_time":"2026-12-28T09:00:00+05:30","last_price":2890.00,"bid":2889.75,"ask":2890.25}
+{"type":"DISCONNECT"}
+{"type":"RECONNECT"}
+{"type":"QUOTE","token":"2885","sequence":106,"exchange_time":"2026-12-28T09:15:05+05:30","last_price":2901.25,"bid":2901.00,"ask":2901.50}

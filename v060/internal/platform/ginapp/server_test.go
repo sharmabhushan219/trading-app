@@ -252,3 +252,37 @@ func TestHistoricalDatasetEndpointsRejectInvalidFiltersAndIDs(t *testing.T) {
 		}
 	}
 }
+
+func TestResearchRunDatasetBindingsRequiresPostgreSQL(t *testing.T) {
+	_, handler, err := New(projectRoot(t), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	request := httptest.NewRequest(http.MethodGet, "/api/research/dataset-bindings", nil)
+	response := httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	if response.Code != http.StatusServiceUnavailable {
+		t.Fatalf("status = %d, want 503: %s", response.Code, response.Body.String())
+	}
+}
+
+func TestResearchRunDatasetBindingsRejectsInvalidFilters(t *testing.T) {
+	_, handler, err := New(projectRoot(t), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, target := range []string{
+		"/api/research/dataset-bindings?dataset_id=0",
+		"/api/research/dataset-bindings?dataset_id=not-a-number",
+		"/api/research/dataset-bindings?run_id=not-a-run-id",
+		"/api/research/dataset-bindings?limit=101",
+		"/api/research/dataset-bindings?offset=-1",
+	} {
+		request := httptest.NewRequest(http.MethodGet, target, nil)
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, request)
+		if response.Code != http.StatusBadRequest {
+			t.Errorf("%s returned %d, want 400: %s", target, response.Code, response.Body.String())
+		}
+	}
+}

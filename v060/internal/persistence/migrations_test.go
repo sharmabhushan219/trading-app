@@ -46,3 +46,20 @@ func TestHistoricalDatasetRegistryMigrationAddsDatasetAndImportAuditTables(t *te
 		}
 	}
 }
+
+func TestResearchRunDatasetBindingMigrationCreatesImmutableRunLinks(t *testing.T) {
+	data, err := migrations.Files.ReadFile("000004_research_run_dataset_bindings.up.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, expected := range []string{
+		"CREATE TABLE research_run_dataset_bindings", "research_run_id", "UNIQUE (research_run_id, registered_dataset_id)", "artifact_sha256",
+		"result_sha256", "manifest_sha256", "registered_dataset_id", "dataset_key", "source_sha256",
+		"ON DELETE RESTRICT", "CREATE TRIGGER trg_research_run_dataset_binding_immutable",
+		"BEFORE UPDATE OR DELETE",
+	} {
+		if !strings.Contains(string(data), expected) {
+			t.Errorf("migration is missing %q", expected)
+		}
+	}
+}

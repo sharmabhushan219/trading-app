@@ -11,12 +11,13 @@ import (
 // Quote is a normalized read-only market snapshot. Bid and Ask are pointers
 // because some provider endpoints or subscription modes may omit market depth.
 type Quote struct {
-	Instrument   string    `json:"instrument"`
-	LastPrice    float64   `json:"last_price"`
-	Bid          *float64  `json:"bid,omitempty"`
-	Ask          *float64  `json:"ask,omitempty"`
-	ExchangeTime time.Time `json:"exchange_time"`
-	ReceivedAt   time.Time `json:"received_at"`
+	Instrument     string    `json:"instrument"`
+	SourceSequence uint64    `json:"source_sequence,omitempty"`
+	LastPrice      float64   `json:"last_price"`
+	Bid            *float64  `json:"bid,omitempty"`
+	Ask            *float64  `json:"ask,omitempty"`
+	ExchangeTime   time.Time `json:"exchange_time"`
+	ReceivedAt     time.Time `json:"received_at"`
 }
 
 // Validate checks the fields needed for safe downstream interpretation.

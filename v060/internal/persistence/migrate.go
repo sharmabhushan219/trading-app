@@ -152,17 +152,161 @@ func applyMigration(ctx context.Context, db *sql.DB, item migration) error {
 	return nil
 }
 
-// Migration files are deliberately simple DDL/DML statements terminated by
-// semicolons. Complex procedural migrations should use a dedicated SQL file
-// and extend the splitter before they are introduced.
+// splitMigrationStatements separates SQL statements only at semicolons that
+// are outside quoted strings, quoted identifiers, comments, and PostgreSQL
+// dollar-quoted function bodies. This is required for trigger/function DDL:
+// PL/pgSQL bodies contain semicolons that are part of the function, not the
+// surrounding migration statement.
 func splitMigrationStatements(source string) []string {
-	parts := strings.Split(source, ";")
-	statements := make([]string, 0, len(parts))
-	for _, part := range parts {
-		statement := strings.TrimSpace(part)
-		if statement != "" {
-			statements = append(statements, statement)
+	statements := make([]string, 0, 8)
+	statementStart := 0
+	state := byte(0) // 0=normal, '=single quote, "=identifier, -=line comment, /=block comment
+	dollarDelimiter := ""
+	blockCommentDepth := 0
+	escapeString := false
+	for i := 0; i < len(source); {
+		current := source[i]
+		switch state {
+		case '\'':
+			if current == '\\' && escapeString {
+				// In E'...' strings a backslash escapes the next byte.
+				if i+1 < len(source) {
+					i += 2
+				} else {
+					i++
+				}
+				continue
+			}
+			if current == '\'' {
+				if i+1 < len(source) && source[i+1] == '\'' {
+					i += 2
+					continue
+				}
+				state = 0
+				escapeString = false
+			}
+			i++
+		case '"':
+			if current == '"' {
+				if i+1 < len(source) && source[i+1] == '"' {
+					i += 2
+					continue
+				}
+				state = 0
+			}
+			i++
+		case '-': // line comment
+			if current == '\n' {
+				state = 0
+			}
+			i++
+		case '/': // nested block comment
+			if i+1 < len(source) && source[i:i+2] == "/*" {
+				blockCommentDepth++
+				i += 2
+				continue
+			}
+			if i+1 < len(source) && source[i:i+2] == "*/" {
+				blockCommentDepth--
+				i += 2
+				if blockCommentDepth == 0 {
+					state = 0
+				}
+				continue
+			}
+			i++
+		case '$': // dollar-quoted string body
+			if strings.HasPrefix(source[i:], dollarDelimiter) {
+				i += len(dollarDelimiter)
+				dollarDelimiter = ""
+				state = 0
+			} else {
+				i++
+			}
+		default:
+			switch {
+			case current == '\'':
+				state = '\''
+				escapeString = isEscapeStringPrefix(source, i)
+				i++
+			case current == '"':
+				state = '"'
+				i++
+			case i+1 < len(source) && source[i:i+2] == "--":
+				state = '-'
+				i += 2
+			case i+1 < len(source) && source[i:i+2] == "/*":
+				state = '/'
+				blockCommentDepth = 1
+				i += 2
+			case current == '$':
+				if i == 0 || !isSQLIdentifierByte(source[i-1]) {
+					if delimiter, end, ok := readDollarDelimiter(source, i); ok {
+						dollarDelimiter = delimiter
+						state = '$'
+						i = end
+					} else {
+						i++
+					}
+				} else {
+					i++
+				}
+			case current == ';':
+				if statement := strings.TrimSpace(source[statementStart:i]); statement != "" {
+					statements = append(statements, statement)
+				}
+				statementStart = i + 1
+				i++
+			default:
+				i++
+			}
 		}
 	}
+	if statement := strings.TrimSpace(source[statementStart:]); statement != "" {
+		statements = append(statements, statement)
+	}
 	return statements
+}
+
+// readDollarDelimiter returns a PostgreSQL dollar-quote delimiter and the
+// first byte after it. Tags follow PostgreSQL's identifier-like tag syntax.
+func readDollarDelimiter(source string, start int) (string, int, bool) {
+	if start >= len(source) || source[start] != '$' {
+		return "", start, false
+	}
+	i := start + 1
+	if i < len(source) && source[i] == '$' {
+		return "$$", i + 1, true
+	}
+	if i >= len(source) || !isDollarTagStart(source[i]) {
+		return "", start, false
+	}
+	i++
+	for i < len(source) && isDollarTagContinue(source[i]) {
+		i++
+	}
+	if i >= len(source) || source[i] != '$' {
+		return "", start, false
+	}
+	return source[start : i+1], i + 1, true
+}
+
+func isDollarTagStart(value byte) bool {
+	return value == '_' || value >= 'a' && value <= 'z' || value >= 'A' && value <= 'Z'
+}
+
+func isDollarTagContinue(value byte) bool {
+	return isDollarTagStart(value) || value >= '0' && value <= '9'
+}
+
+func isEscapeStringPrefix(source string, quoteIndex int) bool {
+	if quoteIndex < 1 || (source[quoteIndex-1] != 'E' && source[quoteIndex-1] != 'e') {
+		return false
+	}
+	return quoteIndex < 2 || !isSQLIdentifierByte(source[quoteIndex-2])
+}
+
+func isSQLIdentifierByte(value byte) bool {
+	return value == '_' || value == '$' || value >= '0' && value <= '9' ||
+		value >= 'a' && value <= 'z' || value >= 'A' && value <= 'Z'
 }

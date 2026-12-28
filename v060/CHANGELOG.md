@@ -213,3 +213,9 @@ See [README_V0.57.md](README_V0.57.md). Adds candle preview and immutable publis
 - Added deterministic report fingerprints and verification; reports are created without overwriting existing evidence.
 - Quality reports never grant research approval; the existing 200-daily-bar approval requirement and separate approval gate remain unchanged.
 - No broker connectivity, credentials, live feeds, derivatives, or external orders added.
+
+
+## v0.63 — Research Run Dataset Binding
+
+See `CHANGELOG_V0.63.md` for the immutable research-run-to-dataset provenance
+binding, migration, CLI, API, and validation requirements.
